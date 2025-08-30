@@ -1,0 +1,22 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Define o gerador do Prisma Client, que será em TypeScript
+generator client {
+  provider = "prisma-client-js"
+  output   = "./client"
+}
+
+// Define a fonte de dados (nosso banco de dados)
+datasource db {
+  provider = "postgresql" // Usaremos PostgreSQL
+  url      = env("DATABASE_URL") // Carrega a URL de conexão do arquivo .env
+}
+
+// Exemplo de um modelo de dados.
+// Adicione seus modelos aqui.
+model User {
+  id    String @id @default(uuid())
+  email String @unique
+  name  String?
+}
